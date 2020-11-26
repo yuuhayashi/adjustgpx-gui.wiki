@@ -18,7 +18,16 @@ class ParameterPanelImageFile [[java:osm.jp.gpx.matchtime.gui.ParameterPanelImag
 	+File getImageFile()
 	+boolean isEnable()
 }
-class ParameterPanelFolder [[java:osm.surveyor.matchtime.gui.ParameterPanelFolder]] {
+class ParameterPanelFolder [[java:osm.jp.gpx.matchtime.gui.ParameterPanelFolder]] {
+	~JFileChooser fc
+	~JButton selectButton
+	~int chooser
+	+ParameterPanelFolder(String label, String text)
+	+ParameterPanelFolder(String label, String text, int chooser)
+	+void setEnable(boolean f)
+	+File getDirectory()
+	+void actionPerformed(ActionEvent e)
+	+boolean isEnable()
 }
 ParameterPanelImageFile --> "1" ParameterPanelFolder : paramDir
 abstract class ParameterPanel [[java:osm.surveyor.matchtime.gui.ParameterPanel]] {
@@ -336,20 +345,7 @@ class ParameterPanelOutput [[java:osm.jp.gpx.matchtime.gui.ParameterPanelOutput]
 	+void addCheckIgnoreMagvar(String label, AppParameters params)
 	+void addCheckOutputSpeed(String label, AppParameters params)
 }
-class ParameterPanelFolder [[java:osm.surveyor.matchtime.gui.ParameterPanelFolder]] {
-}
 ParameterPanelFolder <|-- ParameterPanelOutput
-class ParameterPanelFolder [[java:osm.jp.gpx.matchtime.gui.ParameterPanelFolder]] {
-	~JFileChooser fc
-	~JButton selectButton
-	~int chooser
-	+ParameterPanelFolder(String label, String text)
-	+ParameterPanelFolder(String label, String text, int chooser)
-	+void setEnable(boolean f)
-	+File getDirectory()
-	+void actionPerformed(ActionEvent e)
-	+boolean isEnable()
-}
 ParameterPanel <|-- ParameterPanelFolder
 interface ActionListener [[java:java.awt.event.ActionListener]] {
 }
