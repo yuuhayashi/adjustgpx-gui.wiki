@@ -1,5 +1,5 @@
 @startuml
-title "package 'osm.jp.gpx.matchtime.gui'"
+title package 'osm.jp.gpx.matchtime.gui'
 
 interface PanelAction [[java:osm.jp.gpx.matchtime.gui.PanelAction]] {
 	void openAction()
@@ -21,7 +21,7 @@ class ParameterPanelImageFile [[java:osm.jp.gpx.matchtime.gui.ParameterPanelImag
 class ParameterPanelFolder [[java:osm.surveyor.matchtime.gui.ParameterPanelFolder]] {
 }
 ParameterPanelImageFile --> "1" ParameterPanelFolder : paramDir
-class ParameterPanel [[java:osm.surveyor.matchtime.gui.ParameterPanel]] {
+abstract class ParameterPanel [[java:osm.surveyor.matchtime.gui.ParameterPanel]] {
 }
 ParameterPanel <|-- ParameterPanelImageFile
 class Command [[java:osm.jp.gpx.matchtime.gui.Command]] {
@@ -53,7 +53,7 @@ class GpxAndFolderFilter [[java:osm.jp.gpx.matchtime.gui.GpxAndFolderFilter]] {
 class FileFilter [[java:javax.swing.filechooser.FileFilter]] {
 }
 FileFilter <|-- GpxAndFolderFilter
-class ParameterPanelSelecter <<JPanel>> {
+class ParameterPanelSelecter [[java:osm.jp.gpx.matchtime.gui.ParameterPanelSelecter]] {
 	+{static}int ITEM_WIDTH_1
 	+{static}int ITEM_WIDTH_2
 	+{static}int LINE_WIDTH
@@ -64,10 +64,13 @@ class ParameterPanelSelecter <<JPanel>> {
 	+ParameterPanelSelecter(String title, String[] items)
 	+void actionPerformed(ActionEvent e)
 }
+class JPanel [[java:javax.swing.JPanel]] {
+}
+JPanel <|-- ParameterPanelSelecter
 interface ActionListener [[java:java.awt.event.ActionListener]] {
 }
 ActionListener <|.. ParameterPanelSelecter
-abstract class ParameterPanel <<JPanel>> {
+abstract class ParameterPanel [[java:osm.jp.gpx.matchtime.gui.ParameterPanel]] {
 	-{static}long serialVersionUID
 	+JTextField argField
 	+JLabel argLabel
@@ -78,6 +81,9 @@ abstract class ParameterPanel <<JPanel>> {
 	+void setText(String text)
 	+String getText()
 }
+class JPanel [[java:javax.swing.JPanel]] {
+}
+JPanel <|-- ParameterPanel
 interface ParamAction [[java:osm.surveyor.matchtime.gui.ParamAction]] {
 }
 ParamAction <|.. ParameterPanel
@@ -105,7 +111,7 @@ Card <|-- CardExifPerform
 interface PanelAction [[java:osm.surveyor.matchtime.gui.PanelAction]] {
 }
 PanelAction <|.. CardExifPerform
-class DoDialog <<JDialog>> {
+class DoDialog [[java:osm.jp.gpx.matchtime.gui.DoDialog]] {
 	+{static}String TITLE
 	~boolean fComponentsAdjusted
 	~String[] args
@@ -117,6 +123,9 @@ class DoDialog <<JDialog>> {
 	+void setVisible(boolean b)
 	+void addNotify()
 }
+class JDialog [[java:javax.swing.JDialog]] {
+}
+JDialog <|-- DoDialog
 class Utils [[java:osm.jp.gpx.matchtime.gui.Utils]] {
 	+{static}String JPEG
 	+{static}String JPG
@@ -147,10 +156,8 @@ class ParameterPanelTime [[java:osm.jp.gpx.matchtime.gui.ParameterPanelTime]] {
 class ParameterPanelImageFile [[java:osm.surveyor.matchtime.gui.ParameterPanelImageFile]] {
 }
 ParameterPanelTime --> "1" ParameterPanelImageFile : imageFile
-class ParameterPanel [[java:osm.surveyor.matchtime.gui.ParameterPanel]] {
-}
 ParameterPanel <|-- ParameterPanelTime
-class QuitDialog  <<JDialog>>{
+class QuitDialog [[java:osm.jp.gpx.matchtime.gui.QuitDialog]] {
 	~JButton yesButton
 	~JButton noButton
 	~JLabel label1
@@ -164,10 +171,13 @@ class QuitDialog  <<JDialog>>{
 	+void windowIconified(WindowEvent e)
 	+void windowOpened(WindowEvent e)
 }
+class JDialog [[java:javax.swing.JDialog]] {
+}
+JDialog <|-- QuitDialog
 interface WindowListener [[java:java.awt.event.WindowListener]] {
 }
 WindowListener <|.. QuitDialog
-class AdjustTerra  <<JFrame>> {
+class AdjustTerra [[java:osm.jp.gpx.matchtime.gui.AdjustTerra]] {
 	+{static}String PROGRAM_NAME
 	+{static}String PROGRAM_VARSION
 	+{static}String PROGRAM_UPDATE
@@ -201,8 +211,6 @@ class AdjustTerra  <<JFrame>> {
 class Card [[java:osm.surveyor.matchtime.gui.Card]] {
 }
 AdjustTerra --> "*" Card : cards
-class ParameterPanelFolder [[java:osm.surveyor.matchtime.gui.ParameterPanelFolder]] {
-}
 AdjustTerra --> "1" ParameterPanelFolder : arg1_srcFolder
 class ParameterPanelImageFile [[java:osm.surveyor.matchtime.gui.ParameterPanelImageFile]] {
 }
@@ -216,7 +224,9 @@ AdjustTerra --> "1" ParameterPanelGpx : arg3_gpxFile
 class ParameterPanelOutput [[java:osm.surveyor.matchtime.gui.ParameterPanelOutput]] {
 }
 AdjustTerra --> "1" ParameterPanelOutput : arg4_output
-
+class JFrame [[java:javax.swing.JFrame]] {
+}
+JFrame <|-- AdjustTerra
 class ImagePreview [[java:osm.jp.gpx.matchtime.gui.ImagePreview]] {
 	~ImageIcon thumbnail
 	~File file
@@ -340,8 +350,6 @@ class ParameterPanelFolder [[java:osm.jp.gpx.matchtime.gui.ParameterPanelFolder]
 	+void actionPerformed(ActionEvent e)
 	+boolean isEnable()
 }
-class ParameterPanel [[java:osm.surveyor.matchtime.gui.ParameterPanel]] {
-}
 ParameterPanel <|-- ParameterPanelFolder
 interface ActionListener [[java:java.awt.event.ActionListener]] {
 }
@@ -356,8 +364,6 @@ class ParameterPanelGpx [[java:osm.jp.gpx.matchtime.gui.ParameterPanelGpx]] {
 	+void addNoFirstNode(String label, AppParameters params)
 	+boolean isNoFirstNodeSelected()
 	+boolean isEnable()
-}
-class ParameterPanel [[java:osm.surveyor.matchtime.gui.ParameterPanel]] {
 }
 ParameterPanel <|-- ParameterPanelGpx
 interface ActionListener [[java:java.awt.event.ActionListener]] {
