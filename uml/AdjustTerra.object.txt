@@ -1,0 +1,64 @@
+@startuml
+
+object AdjustTerra [[java:osm.jp.gpx.matchtime.gui.AdjustTerra]] {
+	+{static}String PROGRAM_NAME
+	+{static}String PROGRAM_VARSION
+	+{static}String PROGRAM_UPDATE
+	~AppParameters params
+	+{static}SimpleDateFormat dfjp
+	~boolean fComponentsAdjusted
+	+{static}ResourceBundle i18n
+	~JTabbedPane cardPanel
+	~Card[] cards
+	~ParameterPanelFolder arg1_srcFolder
+	~ParameterPanelImageFile arg2_baseTimeImg
+	~ParameterPanelTime arg2_basetime
+	~ParameterPanelGpx arg3_gpxFile
+	~ParameterPanelOutput arg4_output
+	~java.awt.MenuBar mainMenuBar
+	~java.awt.Menu menu1
+	~java.awt.MenuItem miDoNewFileList
+	~java.awt.MenuItem miDoDirSize
+	~java.awt.MenuItem miDoReadXML
+	~java.awt.MenuItem miExit
+	~java.awt.Menu menu2
+	~java.awt.MenuItem miRestamp
+	~java.awt.Menu menu3
+	~java.awt.MenuItem miAbout
+}
+
+AdjustTerra *-- "1" AppParameters : params
+object "params:AppParameters" as  AppParameters {
+	~{static}String FILE_PATH
+	+{static}String GPX_GPXSPLIT
+	+{static}String GPX_NO_FIRST_NODE
+	+{static}String GPX_BASETIME
+	+{static}String IMG_TIME
+	+{static}String IMG_SOURCE_FOLDER
+	+{static}String IMG_BASE_FILE
+	+{static}String GPX_SOURCE_FOLDER
+	+{static}String IMG_OUTPUT_FOLDER
+	+{static}String IMG_OUTPUT
+	+{static}String IMG_OUTPUT_ALL
+	+{static}String IMG_OUTPUT_EXIF
+	+{static}String GPX_OUTPUT_SPEED
+	+{static}String GPX_OVERWRITE_MAGVAR
+	+{static}String GPX_REUSE
+	~File file
+}
+
+AdjustTerra *-- "1" ParameterPanelFolder : arg1_srcFolder
+object ParameterPanelFolder [[java:osm.jp.gpx.matchtime.gui.ParameterPanelFolder]] {
+	~JFileChooser fc
+	~JButton selectButton
+	~int chooser
+}
+
+
+ParameterPanel --|> JPanel
+
+ParameterPanelImageFile --|> ParameterPanel
+ParameterPanelTime --|> ParameterPanel
+ParameterPanelFolder --|> ParameterPanel
+ParameterPanelGpx --|> ParameterPanel
+@enduml

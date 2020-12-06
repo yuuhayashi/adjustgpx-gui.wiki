@@ -30,7 +30,16 @@ class ParameterPanelFolder [[java:osm.jp.gpx.matchtime.gui.ParameterPanelFolder]
 	+boolean isEnable()
 }
 ParameterPanelImageFile --> "1" ParameterPanelFolder : paramDir
-abstract class ParameterPanel [[java:osm.surveyor.matchtime.gui.ParameterPanel]] {
+abstract class ParameterPanel [[java:osm.jp.gpx.matchtime.gui.ParameterPanel]] {
+	-{static}long serialVersionUID
+	+JTextField argField
+	+JLabel argLabel
+	+ResourceBundle i18n
+	+ParameterPanel(String label, String text)
+	+ParameterPanel()
+	+ParameterPanel setLabel(String label)
+	+void setText(String text)
+	+String getText()
 }
 ParameterPanel <|-- ParameterPanelImageFile
 class Command [[java:osm.jp.gpx.matchtime.gui.Command]] {
@@ -79,17 +88,6 @@ JPanel <|-- ParameterPanelSelecter
 interface ActionListener [[java:java.awt.event.ActionListener]] {
 }
 ActionListener <|.. ParameterPanelSelecter
-abstract class ParameterPanel [[java:osm.jp.gpx.matchtime.gui.ParameterPanel]] {
-	-{static}long serialVersionUID
-	+JTextField argField
-	+JLabel argLabel
-	+ResourceBundle i18n
-	+ParameterPanel(String label, String text)
-	+ParameterPanel()
-	+ParameterPanel setLabel(String label)
-	+void setText(String text)
-	+String getText()
-}
 class JPanel [[java:javax.swing.JPanel]] {
 }
 JPanel <|-- ParameterPanel

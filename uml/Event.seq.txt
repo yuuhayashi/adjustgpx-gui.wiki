@@ -1,0 +1,39 @@
+@startuml
+
+object "main:AdjustTerra" as main 
+
+object "arg1_srcFolder:ParameterPanelSourceFolder" as arg1 {
+	+ selectButton :JButton
+	+ argField :JTextField
+	- pcs :PropertyChangeSupport
+}
+		
+object "arg2_baseTimeImg :ParameterPanelImageFile" as arg2a {
+	+ fc :JFileChooser
+	+ argField :JTextField
+}
+	object "arg2aAction:SourceFolderChangeListener" as arg2aAction {
+		propertyChange(:PropertyChangeEvent)
+	}
+		arg2a *.. arg2aAction
+		arg1 o.. arg2aAction
+
+object "arg2_basetime : ParameterPanelTime" as arg2b {
+	+ argField :JTextField
+}
+	object "arg2bAction :BaseTimeImgUpdateAction" as arg2bAction {
+		propertyChange(evt:PropertyChangeEvent)
+	}
+		arg2b *.. arg2bAction
+		arg2a o.. arg2bAction
+
+main --> arg1 	: 0.1. <<create>>\n0.2. addDocumentListener(fieldListener1)
+main --> arg2a 	: 0.3 <<create>>
+arg2a --> arg1 	: 0.3.1.addPropertyChangeListener(arg2aAction)
+main --> arg2b 	: 0.4 <<create>>
+arg2b --> arg2a : 0.4.1.addPropertyChangeListener(arg2bAction)
+
+arg1 --> arg2aAction : 10.1.1: ボタンアクション[argField1.isEnable() = true] : setText(有効なディレクトリパス)\n 10.1.2: firePropertyChange(有効なディレクトリパス)
+arg2aAction --> arg2bAction	: 10.1.3.1 [argField1.isEnable() = true] :setText(ディレクトリパス)
+
+@enduml

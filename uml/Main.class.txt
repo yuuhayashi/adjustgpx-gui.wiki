@@ -1,0 +1,194 @@
+@startuml
+class JPanel [[java:javax.swing.JPanel]]
+class JFrame [[java:javax.swing.JFrame]]
+class Properties [[java:hayashi.yuu.tools.properties.Properties]]
+interface PropertyChangeListener [[java:java.beans.PropertyChangeListener]]
+interface ActionListener [[java:java.awt.event.ActionListener]] {
+	+actionPerformed(e:ActionEvent): void
+}
+
+abstract class ParameterPanel [[java:osm.jp.gpx.matchtime.gui.ParameterPanel]] {
+	-{static}long serialVersionUID
+	-PropertyChangeSupport
+	+JTextField argField
+	+JLabel argLabel
+	+ResourceBundle i18n
+	-PropertyChangeSupport pcs
+	+ParameterPanel(String label, String text)
+	+ParameterPanel()
+	+ParameterPanel setLabel(String label)
+	+String getName()
+	+void setText(String text)
+	+String getText()
+	+setName(name: String): void
+	+getName(): string
+	+addActionListener(l:ActionListener): void
+	+{abstract}addPropertyChangeListener(l:PropertyChangeListener): void
+	+{abstract}removePropertyChangeListener(l:PropertyChangeListener): void
+}
+
+class AdjustTerra [[java:osm.jp.gpx.matchtime.gui.AdjustTerra]] {
+	+{static}String PROGRAM_NAME
+	+{static}String PROGRAM_VARSION
+	+{static}String PROGRAM_UPDATE
+	+{static}SimpleDateFormat dfjp
+	~boolean fComponentsAdjusted
+	+{static}ResourceBundle i18n
+	~JTabbedPane cardPanel
+	~Card[] cards
+	~java.awt.MenuBar mainMenuBar
+	~java.awt.Menu menu1
+	~java.awt.MenuItem miDoNewFileList
+	~java.awt.MenuItem miDoDirSize
+	~java.awt.MenuItem miDoReadXML
+	~java.awt.MenuItem miExit
+	~java.awt.Menu menu2
+	~java.awt.MenuItem miRestamp
+	~java.awt.Menu menu3
+	~java.awt.MenuItem miAbout
+	+AdjustTerra()
+	+void setVisible(boolean b)
+	+{static}void main(String[] args)
+	-{static}void createAndShowGUI()
+	+void addNotify()
+	~void DbMang_WindowClosing(java.awt.event.WindowEvent event)
+	~void miAbout_Action(java.awt.event.ActionEvent event)
+	~void miRestamp_Action(java.awt.event.ActionEvent event)
+	~void miExit_Action(java.awt.event.ActionEvent event)
+	~void toEnable(int cardNo, boolean enable)
+	+{static}ImageIcon createImageIcon(String path)
+	+void propertyChange(PropertyChangeEvent evt)
+}
+
+JFrame <|-- AdjustTerra
+AdjustTerra *-- "1" AppParameters : params
+AdjustTerra *-- "1" ParameterPanelSourceFolder : arg1_srcFolder
+AdjustTerra *-- ParameterPanelImageFile : arg2_baseTimeImg
+AdjustTerra *-- ParameterPanelTime : arg2_basetime
+AdjustTerra *-- ParameterPanelGpx : arg3_gpxFile
+AdjustTerra *-- ParameterPanelOutput : arg4_output
+
+class AppParameters [[java:osm.jp.gpx.AppParameters]] {
+	~{static}String FILE_PATH
+	+{static}String GPX_GPXSPLIT
+	+{static}String GPX_NO_FIRST_NODE
+	+{static}String GPX_BASETIME
+	+{static}String IMG_TIME
+	+{static}String IMG_SOURCE_FOLDER
+	+{static}String IMG_BASE_FILE
+	+{static}String GPX_SOURCE_FOLDER
+	+{static}String IMG_OUTPUT_FOLDER
+	+{static}String IMG_OUTPUT
+	+{static}String IMG_OUTPUT_ALL
+	+{static}String IMG_OUTPUT_EXIF
+	+{static}String GPX_OUTPUT_SPEED
+	+{static}String GPX_OVERWRITE_MAGVAR
+	+{static}String GPX_REUSE
+	~File file
+	+AppParameters()
+	+AppParameters(Properties defaults)
+	+AppParameters(String iniFileName)
+	-void syncFile()
+	+void store()
+	+void printout()
+	+boolean isExifBase()
+	+boolean isImgOutput()
+	+boolean isImgOutputExif()
+	+File getImgSourceFolder()
+	+File getGpxSourceFolder()
+	+boolean isGpxSplit()
+	+boolean isGpxNoFirstNode()
+	+boolean isImgOutputAll()
+	+boolean isGpxOverwriteMagvar()
+	+void setGpxOverwriteMagvar(boolean v)
+	+boolean isGpxOutputSpeed()
+	+boolean isGpxReuse()
+	~boolean isParam(String item)
+}
+
+class ParameterPanelFolder [[java:osm.jp.gpx.matchtime.gui.ParameterPanelFolder]] {
+	~JFileChooser fc
+	~JButton selectButton
+	~int chooser
+	+ParameterPanelFolder(String label, String text)
+	+ParameterPanelFolder(String label, String text, int chooser)
+	+void setEnable(boolean f)
+	+File getDirectory()
+	+void actionPerformed(ActionEvent e)
+	+boolean isEnable()
+}
+
+class ParameterPanelSourceFolder [[java:osm.jp.gpx.matchtime.gui.ParameterPanelSourceFolder]] {
+	+ParameterPanelFolder(String label, String text)
+}
+ParameterPanelSourceFolder --|> ParameterPanelFolder
+
+class ParameterPanelImageFile [[java:osm.jp.gpx.matchtime.gui.ParameterPanelImageFile]] {
+	~JFileChooser fc
+	+JButton openButton
+	+ParameterPanelFolder paramDir
+	-PropertyChangeSupport pcs
+	+ParameterPanelImageFile(String label, String text, ParameterPanelFolder paramDir)
+	+void selectImage_Action(ActionEvent ev)
+	+File getImageFile()
+	+boolean isEnable()
+	+void addPropertyChangeListener(PropertyChangeListener listener)
+	+void removePropertyChangeListener(PropertyChangeListener listener)
+}
+
+class ParameterPanelTime [[java:osm.jp.gpx.matchtime.gui.ParameterPanelTime]] {
+	-PropertyChangeSupport pcs
+	~SimpleDateFormat sdf
+	~ParameterPanelImageFile imageFile
+	+ButtonGroup baseTimeGroup
+	+JRadioButton exifBase
+	+JRadioButton fupdateBase
+	+JButton updateButton
+	+JButton resetButton
+	~Window owner
+	+ParameterPanelTime(String label, String text, ParameterPanelImageFile imageFile)
+	+ParameterPanelTime setOwner(Window owner)
+	+void addExifBase(String label, AppParameters params)
+	+void addFileUpdate(String label, AppParameters params)
+	+ParameterPanelImageFile getImageFile()
+	~void fileSelect_Action(ParameterPanelTime param)
+	~String getTimeStr()
+	+boolean isEnable()
+	+void addPropertyChangeListener(PropertyChangeListener listener)
+	+void removePropertyChangeListener(PropertyChangeListener listener)
+}
+class "arg2_baseTime:SourceChangeListener" as arg22_ChangeListener {
+  +propertyChange(PropertyChangeEvent e): void
+}
+ParameterPanelTime *-- arg22_ChangeListener
+arg22_ChangeListener ..|> PropertyChangeListener
+ParameterPanelTime <.. ParameterPanelImageFile : "arg2_baseTimeImg"
+
+class SourceFolderChangeListener {
+  +propertyChange(PropertyChangeEvent e): void
+}
+SourceFolderChangeListener ..|> PropertyChangeListener
+ParameterPanelImageFile *-- SourceFolderChangeListener
+ParameterPanelSourceFolder ..> ParameterPanelImageFile : "arg1_srcFolder"
+
+ParameterPanelOutput --|> ParameterPanelFolder
+
+Properties <|-- AppParameters
+
+ParameterPanel --|> JPanel
+interface ParamAction [[java:osm.surveyor.matchtime.gui.ParamAction]] {
+	+setName(name: String): void
+	+getName(): string
+	+isEnable(): boolean
+	void setText(String text)
+	String getText()
+}
+ParameterPanel ..|> ParamAction
+
+ParameterPanelImageFile --|> ParameterPanel
+ParameterPanelTime --|> ParameterPanel
+ParameterPanelFolder --|> ParameterPanel
+ParameterPanelFolder ..|> ActionListener
+ParameterPanelGpx --|> ParameterPanel
+ParameterPanelGpx ..> ActionListener
+@enduml
