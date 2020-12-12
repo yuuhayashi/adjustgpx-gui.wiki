@@ -157,9 +157,11 @@ class ParameterPanelTime [[java:osm.jp.gpx.matchtime.gui.ParameterPanelTime]] {
 	+void addPropertyChangeListener(PropertyChangeListener listener)
 	+void removePropertyChangeListener(PropertyChangeListener listener)
 }
+
 class "arg2_baseTime:SourceChangeListener" as arg22_ChangeListener {
   +propertyChange(PropertyChangeEvent e): void
 }
+
 ParameterPanelTime *-- arg22_ChangeListener
 arg22_ChangeListener ..|> PropertyChangeListener
 ParameterPanelTime <.. ParameterPanelImageFile : "arg2_baseTimeImg"
@@ -167,6 +169,48 @@ ParameterPanelTime <.. ParameterPanelImageFile : "arg2_baseTimeImg"
 class SourceFolderChangeListener {
   +propertyChange(PropertyChangeEvent e): void
 }
+
+class UpdateButtonAction {
+    param: ParameterPanelTime param
+    
+    +UpdateButtonAction(ParameterPanelTime param)
+    +actionPerformed(ActionEvent e)
+}
+UpdateButtonAction ..|> ActionListener
+ParameterPanelTime *-- UpdateButtonAction : buttonAction
+
+    
+class DialogCorectTime [[java:osm.jp.gpx.matchtime.gui.DialogCorectTime]] {
+	-{static}long serialVersionUID
+	+JPanel mainPanel
+	~ParameterPanelTime arg_basetime
+	~ParameterPanelTime basetime
+	~java.awt.Button closeButton
+	~JButton expandButton
+	~JButton zoomInButton
+	~JButton zoomOutButton
+	~JLabel imageLabel
+	~JScrollPane imageSPane
+	~ImageIcon refImage
+	+DialogCorectTime(ParameterPanelTime arg3_basetime, Window owner)
+	+void imageView_Action()
+	+void zoomin_Action()
+	+void zoomout_Action()
+	~void dialog_WindowClosing()
+	+void setVisible(boolean b)
+	+void openAction()
+	+boolean isEnable(String text)
+}
+DialogCorectTime <-- UpdateButtonAction : <<create>>
+
+class JDialog [[java:javax.swing.JDialog]] {
+}
+JDialog <|-- DialogCorectTime
+
+interface PanelAction [[java:osm.jp.gpx.matchtime.gui.PanelAction]] {
+}
+PanelAction <|.. DialogCorectTime
+
 SourceFolderChangeListener ..|> PropertyChangeListener
 ParameterPanelImageFile *-- SourceFolderChangeListener
 ParameterPanelSourceFolder ..> ParameterPanelImageFile : "arg1_srcFolder"
@@ -179,7 +223,7 @@ ParameterPanel --|> JPanel
 interface ParamAction [[java:osm.surveyor.matchtime.gui.ParamAction]] {
 	+setName(name: String): void
 	+getName(): string
-	+isEnable(): boolean
+	+isEnable(text:String): boolean
 	void setText(String text)
 	String getText()
 }
