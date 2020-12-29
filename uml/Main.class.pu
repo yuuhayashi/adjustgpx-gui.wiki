@@ -132,8 +132,6 @@ class ParameterPanelImageFile [[java:osm.jp.gpx.matchtime.gui.ParameterPanelImag
 	+void selectImage_Action(ActionEvent ev)
 	+File getImageFile()
 	+boolean isEnable()
-	+void addPropertyChangeListener(PropertyChangeListener listener)
-	+void removePropertyChangeListener(PropertyChangeListener listener)
 }
 
 class ParameterPanelTime [[java:osm.jp.gpx.matchtime.gui.ParameterPanelTime]] {
@@ -154,8 +152,6 @@ class ParameterPanelTime [[java:osm.jp.gpx.matchtime.gui.ParameterPanelTime]] {
 	~void fileSelect_Action(ParameterPanelTime param)
 	~String getTimeStr()
 	+boolean isEnable()
-	+void addPropertyChangeListener(PropertyChangeListener listener)
-	+void removePropertyChangeListener(PropertyChangeListener listener)
 }
 
 class "arg2_baseTime:SourceChangeListener" as arg22_ChangeListener {
@@ -220,14 +216,9 @@ ParameterPanelOutput --|> ParameterPanelFolder
 Properties <|-- AppParameters
 
 ParameterPanel --|> JPanel
-interface ParamAction [[java:osm.surveyor.matchtime.gui.ParamAction]] {
-	+setName(name: String): void
-	+getName(): string
-	+isEnable(text:String): boolean
-	void setText(String text)
-	String getText()
+interface PropertyChangeListener [[java:java.beans.PropertyChangeListener]] {
 }
-ParameterPanel ..|> ParamAction
+ParameterPanel ..|> PropertyChangeListener
 
 ParameterPanelImageFile --|> ParameterPanel
 ParameterPanelTime --|> ParameterPanel

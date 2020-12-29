@@ -1,0 +1,19 @@
+@startuml
+start
+:isEnable;
+if (text = null) then (yes)
+	:false;
+	stop
+elseif (text = folder path) then (no)
+	:false;
+	stop
+elseif (folder is not empty) then (yes)
+	:false;
+	stop
+elseif (Image file exsist in the folder) then (no)
+	:false;
+	stop
+endif
+:true;
+end
+@enduml
