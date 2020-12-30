@@ -1,1 +1,3 @@
-Welcome to the AdjustTerra wiki!!
+# Maven deploy
+
+"_with_dependency_jar"

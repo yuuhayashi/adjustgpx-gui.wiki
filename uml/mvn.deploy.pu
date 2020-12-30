@@ -24,7 +24,7 @@ package pom.xml {
         <configuration>
           <altDeploymentRepository>local.repo::default::file://${project.build.directory}/mvn-repo</altDeploymentRepository>
         </configuration>
-      </plugin>
+      </plugin>mvn.deploy
 	]
 
   [project] +-- [properties]
