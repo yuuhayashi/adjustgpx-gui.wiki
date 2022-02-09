@@ -6,7 +6,7 @@
 
 そのため、"pom.xml"にデプロイをスキップするように設定し、リリース実行後に成果物を手動でアップロードしてください。
 
-- [ビッグサイズファイルをdeployする](/gitbucket/yuu/osmwiki/wiki/Maven_deploy)
+- [ビッグサイズファイルをdeployする](http://surveyor.mydns.jp/gitbucket/yuu/osmwiki/wiki/Maven_deploy)
 
 ## Development
 
