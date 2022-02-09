@@ -1,12 +1,8 @@
-# AdjustTerra
+# adjustgpx-gui (AdjustTerra)
 
-## ビッグサイズファイルをdeployする
+## Downloads
 
-"_with_dependency_jar"がついた成果物はファイルサイズが大きいため、surveyorのartivaへはアップロードできません。
-
-そのため、"pom.xml"にデプロイをスキップするように設定し、リリース実行後に成果物を手動でアップロードしてください。
-
-- [ビッグサイズファイルをdeployする](http://surveyor.mydns.jp/gitbucket/yuu/osmwiki/wiki/Maven_deploy)
+- [repository - haya4 - osm.surveyor.adjustgpx-gui](http://surveyor.mydns.jp/archiva/#artifact~haya4/osm.surveyor/adjustgpx-gui)
 
 ## Development
 
