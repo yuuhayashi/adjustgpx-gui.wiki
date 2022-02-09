@@ -1,5 +1,18 @@
 # adjustgpx-gui (AdjustTerra)
 
+## 概要
+
+### GPSログとJPEGの更新日付を付きあわせてJPEGのEXiFに位置情報を書き込む
+
+![adjustGPX1.png](https://qiita-image-store.s3.amazonaws.com/0/25141/8b12f3f9-d89f-af2e-ee06-99a465af6bf8.png)
+
+GPXファイルとファイル更新日時を付きあわせてJPEGのEXIFに書き込むツールです。
+
+これを使って JPEGファイルのEXiF情報に位置情報を設定することができます。
+
+![adjustGPX2.png](https://qiita-image-store.s3.amazonaws.com/0/25141/a2b9e8c3-159c-c679-f7ee-03f95ccf46a0.png)
+
+
 ## Downloads
 
 - [repository - haya4 - osm.surveyor.adjustgpx-gui](http://surveyor.mydns.jp/archiva/#artifact~haya4/osm.surveyor/adjustgpx-gui)
